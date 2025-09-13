@@ -1,0 +1,297 @@
+/* =========================================================
+   FakeStore • React-Bootstrap Theme
+   Vibe: purple punch + pink pop • spunky but tasteful ✨
+   ========================================================= */
+
+
+/* ===========================
+   1) DESIGN TOKENS (aka vibes)
+   =========================== */
+:root{
+  --brand-primary: #6a00ff;
+  --brand-secondary: #ff2db3;
+  --brand-dark: #1a1027;
+  --brand-grad: linear-gradient(135deg, #6a00ff 0%, #b800ff 45%, #ff2db3 100%);
+
+  --glass-border: rgba(255,255,255,0.14);
+  --glass-edge: rgba(255,255,255,0.10);
+  --shadow-lg: 0 20px 40px rgba(0,0,0,0.28);
+}
+
+
+/* ===========================
+   2) GLOBAL BASE / CANVAS
+   =========================== */
+html, body { height: 100%; }
+body{
+  background:
+    radial-gradient(1200px 800px at 10% -20%, rgba(255,45,179,.25), transparent),
+    radial-gradient(1200px 800px at 110% 120%, rgba(106,0,255,.25), transparent),
+    #0b0613;
+  color:#f3f1f9;
+}
+
+a, .navbar-brand, .nav-link{ color:#fff !important; }
+
+.app-bg{
+  /* soft wash under main app area */
+  background: linear-gradient(180deg, rgba(106,0,255,0.08), rgba(255,45,179,0.08));
+}
+
+
+/* ===========================
+   3) NAVBAR (sleek + see-thru)
+   =========================== */
+.glassy-navbar{
+  background: rgba(26,16,39,0.8) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+
+/* ====================================
+   4) BUTTONS (tap me, I dare you 😎)
+   ==================================== */
+.btn-gradient{
+  background-image: var(--brand-grad);
+  border: none;
+  color:#fff;
+  box-shadow: 0 8px 20px rgba(106,0,255,0.30);
+}
+.btn-gradient:hover{ filter: brightness(1.05); }
+
+.btn-cta{
+  padding: .75rem 1.25rem;
+  border-radius: 999px;
+  background-image: var(--brand-grad);
+  border: none;
+}
+.btn-cta:hover{ filter: brightness(1.06); }
+
+.btn-gradient-outline{
+  border: 2px solid transparent;
+  background: linear-gradient(#111, #111) padding-box, var(--brand-grad) border-box;
+  color:#fff;
+}
+.btn-gradient-outline:hover{
+  background: linear-gradient(#222, #222) padding-box, var(--brand-grad) border-box;
+}
+
+.btn-pill{ border-radius: 999px; padding-inline: 1rem; }
+
+
+/* ==========================================
+   5) CARDS (float like a cloud, pop like neon)
+   ========================================== */
+.card-raise{ border:0; border-radius: 1rem; overflow:hidden; }
+.shadow-hover{ transition: transform .15s ease, box-shadow .15s ease; }
+.shadow-hover:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 1rem 2rem rgba(0,0,0,0.25);
+}
+
+/* Featured product treatment */
+.featured-card{
+  border: 1px solid var(--glass-edge);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(255,45,179,0.15), rgba(106,0,255,0.10));
+  color: #fff;
+}
+.featured-top{
+  background: linear-gradient(135deg, rgba(255,45,179,0.25), rgba(106,0,255,0.25));
+  border-bottom: 1px solid var(--glass-edge);
+  border-radius: .75rem;
+}
+.price-chip{
+  font-weight: 800; padding: .35rem .75rem; border-radius: 999px;
+  background-image: var(--brand-grad);
+  box-shadow: 0 8px 20px rgba(106,0,255,0.35);
+}
+
+/* Smaller hero-side card sizing */
+.featured-hero-card{
+  max-width: 520px;
+  margin: 0 auto;
+}
+@media (min-width: 992px){ .featured-hero-card{ max-width: 460px; } }
+@media (min-width: 1200px){ .featured-hero-card{ max-width: 500px; } }
+.featured-hero-card .ratio{ --bs-aspect-ratio: 68%; }
+
+
+/* ======================================
+   6) HERO (go big, then go a bit bigger)
+   ====================================== */
+.hero-section{
+  min-height: 70vh;
+  background-image: var(--brand-grad), url('/hero.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.hero-section::before{
+  content:"";
+  position:absolute; inset:0;
+  background: rgba(11,6,19,0.45);
+}
+.hero-section > .container{ position:relative; z-index:1; }
+
+/* Softer merge with page background */
+.hero-blend{
+  background-image:
+    radial-gradient(1200px 800px at 120% -10%, rgba(255,45,179,0.18), transparent),
+    radial-gradient(1200px 800px at -20% 110%, rgba(106,0,255,0.16), transparent),
+    var(--brand-grad), url('/hero.jpg');
+  background-size: cover, cover, auto, cover;
+  background-position: center, center, center, center;
+}
+
+/* Outer frame = curved glass with glossy sheen */
+.hero-frame{
+  position: relative;
+  margin: clamp(16px, 3vw, 32px) auto;
+  /* padding removed so BG touches the glass edge */
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgba(255,45,179,0.14), rgba(106,0,255,0.10));
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,0.06) inset;
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+.hero-frame > .hero-section{ position: relative; z-index: 2; }
+.hero-frame::before{
+  /* diagonal highlight sweep — subtle but fancy */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(60% 35% at 12% -10%, rgba(255,255,255,0.35), rgba(255,255,255,0.12) 50%, transparent 70%),
+    linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.02) 45%, rgba(255,255,255,0) 60%);
+  mix-blend-mode: screen;
+}
+.hero-frame::after{
+  /* inner glass edge + bottom soft fade */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.45),
+    inset 0 0 0 1px var(--glass-edge),
+    inset 0 -60px 80px rgba(0,0,0,0.18);
+}
+/* Breathing room so cards don’t kiss the edges */
+.hero-section .container{
+  padding-top: clamp(1rem, 3vw, 2rem);
+  padding-bottom: clamp(1rem, 3vw, 2rem);
+  padding-left: clamp(1rem, 4vw, 3rem);
+  padding-right: clamp(1rem, 4vw, 3rem);
+}
+
+
+/* ===========================================
+   7) TEXT UTILITIES (short, sharp, readable)
+   =========================================== */
+.text-on-dark-subtle{ color:#efe8ff; opacity:.92; }
+.text-white-75{ color:rgba(255,255,255,.85)!important; }
+.text-bg-dark-subtle{
+  background: rgba(255,255,255,0.15) !important;
+  color: #fff !important;
+  border: 1px solid var(--glass-edge);
+}
+
+/* clamp me, baby */
+.text-truncate-2{
+  display: -webkit-box;
+  -webkit-line-clamp: 2;   /* WebKit */
+  line-clamp: 2;           /* Standard */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+/* =========================================
+   8) CTA GOODIES (checklist with sparkle)
+   ========================================= */
+.cta-bullets{
+  list-style: none; padding-left: 0; margin: 0;
+}
+.cta-bullets li{
+  position: relative; padding-left: 1.5rem; margin: .35rem 0;
+}
+.cta-bullets li::before{
+  content: "✓"; position: absolute; left: 0; top: 0; line-height: 1.2;
+  background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-weight: 800;
+}
+
+
+/* =================================
+   9) IMAGE / MEDIA HELPERS (handy)
+   ================================= */
+.object-fit-contain{ object-fit: contain; width:100%; height:100%; }
+.ratio.ratio-4x3{ --bs-aspect-ratio: 75%; }
+
+
+/* ===========================================
+   10) PRODUCT DETAILS PAGE (classy + crisp)
+   =========================================== */
+.details-wrap{ margin-top: .25rem; }
+.details-media{ position: relative; }
+/* show the price pill over the card (you asked for it!) */
+.details-media.card-raise { overflow: visible; }
+
+.details-panel{ padding-top: .25rem; max-width: 46rem; }
+.details-badge{
+  border: 1px solid var(--glass-edge);
+  background: linear-gradient(180deg, rgba(255,45,179,0.18), rgba(106,0,255,0.18));
+  text-transform: uppercase;
+}
+.details-desc{
+  color: #e7def5;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+/* Large price bubble tucked *inside* the media card */
+.price-bubble-lg{
+  position: absolute;
+  bottom: .75rem;
+  left: 1rem;
+  padding: .6rem 1rem;
+  border-radius: 999px;
+  font-weight: 800;
+  background-image: var(--brand-grad);
+  box-shadow: 0 10px 24px rgba(106,0,255,0.35);
+  color: #fff;
+  z-index: 3;
+}
+
+.ratio.ratio-4x3.rounded-4{ --bs-aspect-ratio: 75%; border-radius: 1rem !important; }
+
+
+/* =================================================
+   11) ADD PRODUCT — live preview panel (shine on)
+   ================================================= */
+.product-details-shell{
+  border: 1px solid var(--glass-edge);
+  border-radius: 1rem; overflow: hidden;
+  background: linear-gradient(180deg, rgba(106,0,255,0.10), rgba(255,45,179,0.10));
+}
+.product-details-hero{
+  position: relative;
+  background: radial-gradient(60% 120% at 20% 0%, rgba(255,45,179,0.25), transparent),
+              radial-gradient(60% 120% at 100% 100%, rgba(106,0,255,0.25), transparent);
+  border-bottom: 1px solid var(--glass-edge);
+}
+.price-bubble{
+  position: absolute; top: 1rem; right: 1rem;
+  padding: .5rem .9rem; border-radius: 999px; font-weight: 800;
+  background-image: var(--brand-grad);
+  box-shadow: 0 8px 20px rgba(106,0,255,0.35);
+  color: #fff;
+}
+.product-details-body{ background: rgba(255,255,255,0.03); color:#efe8ff; }
+
+
+/* ===========================
+   12) FOOTER (soft landing)
+   =========================== */
+.gradient-footer{
+  background: linear-gradient(180deg, rgba(255,45,179,0.15), rgba(106,0,255,0.15));
+  border-top: 1px solid rgba(255,255,255,0.15);
+}

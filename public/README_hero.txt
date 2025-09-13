@@ -1,0 +1,1 @@
+Place a wide banner image here named 'hero.jpg' for the Home page background (optional).
